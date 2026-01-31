@@ -1,0 +1,269 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2113.65">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#002FA7"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Polaris Impulse - Workout Tracker&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--primary: #002FA7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--secondary: #4cc9f0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--dark: #0b0d17;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--accent: #e63946;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--safe-top: env(safe-area-inset-top);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--safe-bottom: env(safe-area-inset-bottom);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--dark);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-x: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-font-smoothing: antialiased;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-top: var(--safe-top);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: calc(var(--safe-bottom) + 20px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Loading Spinner */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loading-screen {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed; top: 0; left: 0; right: 0; bottom: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column; align-items: center; justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--dark); z-index: 9999;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.spinner {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 40px; height: 40px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 3px solid rgba(255,255,255,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 3px solid var(--secondary);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: spin 1s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes spin { to { transform: rotate(360deg); } }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Composants UI */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { max-width: 500px; margin: 0 auto; padding: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.card {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255,255,255,0.05);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 16px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 18px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 15px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.1);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input, select {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: #151921;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #333;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 10px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px !important; /* Empêche le zoom auto sur iPhone */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 10px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: bold;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.1s, opacity 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn:active { transform: scale(0.98); opacity: 0.9; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary { background: var(--primary); color: white; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-success { background: #2a9d8f; color: white; margin-top: 10px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Animation Espace */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.space-viz {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 150px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 2px dashed #333;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 20px 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.rocket {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: -18px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: bottom 1.5s cubic-bezier(0.47, 0, 0.745, 0.715);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.shake { animation: shake 0.2s infinite; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes shake {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: translate(1px, 1px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { transform: translate(-1px, -1px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: translate(1px, -1px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="loading-screen"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="spinner"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Initialisation de la mission...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const { useState, useEffect } = React;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const EXERCISE_LIBRARY = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Hammer Strength": [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Iso-Lateral Chest Press", intensity: 1.1 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Leg Press", intensity: 1.3 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Iso-Lateral Row", intensity: 1.0 }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Technogym": [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Chest Press", intensity: 1.0 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Leg Extension", intensity: 0.9 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Lat Machine", intensity: 1.0 }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>"Poids Libres": [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Développé Couché", intensity: 1.2 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Squat Barre", intensity: 1.5 },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ name: "Curl Haltères", intensity: 0.6 }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const PolarisApp = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [brand, setBrand] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [exercise, setExercise] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [sets, setSets] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [reps, setReps] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [load, setLoad] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [settings, setSettings] = useState("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [sessionExos, setSessionExos] = useState([]);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [totalPR, setTotalPR] = useState(parseInt(localStorage.getItem('totalPR')) || 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const [isLaunching, setIsLaunching] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentVolume = sessionExos.reduce((acc, curr) =&gt; acc + curr.vol, 0);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentEffort = Math.round(sessionExos.reduce((acc, curr) =&gt; acc + curr.kcal, 0));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const addExo = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!exercise || !sets || !reps) return;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const intensity = EXERCISE_LIBRARY[brand]?.find(e =&gt; e.name === exercise)?.intensity || 1.0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const vol = sets * reps * (load || 0);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const kcal = ((sets * reps * intensity) * (75 / 100)) / 10; // 75kg base</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const newExo = { id: Date.now(), name: exercise, sets, reps, load, settings, vol, kcal };</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSessionExos([newExo, ...sessionExos]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setSets(""); setReps(""); setLoad(""); setSettings("");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const handleFinish = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setIsLaunching(true);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const newTotal = totalPR + 1;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setTotalPR(newTotal);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>localStorage.setItem('totalPR', newTotal);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setSessionExos([]);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>setIsLaunching(false);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}, 2000);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Calcul position fusée (paliers : ISS, Lune, Mars, Neptune)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const rocketBottom = Math.min(totalPR * 10, 90);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;header style={{textAlign: 'center', marginBottom: '20px'}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h1 style={{color: 'var(--secondary)', fontSize: '1.8rem', margin: 0}}&gt;POLARIS IMPULSE&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p style={{fontSize: '0.9rem', opacity: 0.6}}&gt;PR Total : {totalPR}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Visualisation Spatiale */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="space-viz"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className={`rocket ${isLaunching ? 'shake' : ''}`} style={{bottom: `${rocketBottom}%`}}&gt;<span class="s1">🚀</span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div style={{position: 'absolute', right: 0, top: 0, fontSize: '0.7rem', color: '#555'}}&gt;ORBITE HAUTE&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p style={{textAlign: 'center', fontSize: '0.8rem', margin: 0}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{totalPR &gt;= 10 ? "<span class="s1">🚀</span> Voyage interstellaire en cours !" : "En route vers la Station Spatiale..."}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Stats */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style={{display: 'flex', gap: '10px', marginBottom: '15px'}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="card" style={{flex: 1, textAlign: 'center', margin: 0}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;small&gt;Volume&lt;/small&gt;&lt;br/&gt;&lt;strong&gt;{currentVolume} kg&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="card" style={{flex: 1, textAlign: 'center', margin: 0}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;small&gt;Effort Pur&lt;/small&gt;&lt;br/&gt;&lt;strong style={{color: 'var(--accent)'}}&gt;{currentEffort} kcal&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Logger */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select value={brand} onChange={e =&gt; setBrand(e.target.value)}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value=""&gt;-- Choisir Marque --&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{Object.keys(EXERCISE_LIBRARY).map(b =&gt; &lt;option key={b} value={b}&gt;{b}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select value={exercise} onChange={e =&gt; setExercise(e.target.value)} disabled={!brand}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value=""&gt;-- Choisir Exercice --&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{brand &amp;&amp; EXERCISE_LIBRARY[brand].map(ex =&gt; &lt;option key={ex.name} value={ex.name}&gt;{ex.name}&lt;/option&gt;)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div style={{display: 'flex', gap: '8px'}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" placeholder="Sets" value={sets} onChange={e =&gt; setSets(e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" placeholder="Reps" value={reps} onChange={e =&gt; setReps(e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;input type="number" placeholder="Kg" value={load} onChange={e =&gt; setLoad(e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" placeholder="Réglages (ex: Siège 4)" value={settings} onChange={e =&gt; setSettings(e.target.value)} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button className="btn btn-primary" onClick={addExo}&gt;AJOUTER EXERCICE&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{/* Liste Séance */}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{sessionExos.map(ex =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div key={ex.id} className="card" style={{padding: '12px', borderLeft: '4px solid var(--secondary)'}}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;strong&gt;{ex.name}&lt;/strong&gt;&lt;br/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;small&gt;{ex.sets}x{ex.reps} @ {ex.load}kg | Vol: {ex.vol}kg&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{ex.settings &amp;&amp; &lt;div style={{fontSize: '0.8rem', color: 'var(--secondary)'}}&gt;<span class="s1">⚙️</span> {ex.settings}&lt;/div&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>))}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{sessionExos.length &gt; 0 &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button className="btn btn-success" onClick={handleFinish}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span><span class="s1">🏁</span> VALIDER ET DÉCOLLER</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>root.render(&lt;PolarisApp /&gt;);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
